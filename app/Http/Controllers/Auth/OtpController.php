@@ -57,7 +57,6 @@ class OtpController extends Controller
         $user = User::where('email', $request->email)->first();
         if ($user) {
             $result = $user->attemptLoginUsingOneTimePassword($request->otp);
-            dump($result);
             if ($result->isOk()) {
                 // it is best practice to regenerate the session id after a login
                 $request->session()->regenerate();
