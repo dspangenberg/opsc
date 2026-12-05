@@ -63,6 +63,7 @@ const EmailIndex: React.FC<InboxIndexProps> = ({ contacts, dropbox, mail, mails,
       { ids: selectedMails.join(',') },
       {
         onSuccess: () => {
+          setSelectedMails([])
           toast({
             type: 'success',
             message: `Die E-Mails wurden in den Papierkorb verschoben.`,
@@ -80,6 +81,7 @@ const EmailIndex: React.FC<InboxIndexProps> = ({ contacts, dropbox, mail, mails,
       { ids: selectedMails.join(',') },
       {
         onSuccess: () => {
+          setSelectedMails([])
           toast({
             type: 'success',
             message: `Die E-Mails wurden archiviert.`,

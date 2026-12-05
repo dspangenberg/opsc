@@ -13,6 +13,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\InitialPasswordController;
 use App\Http\Controllers\Auth\InitialPasswordStoreController;
 use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\OtpController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use App\Jobs\DropboxImportJob;
@@ -119,6 +120,18 @@ Route::middleware([
     ])->middleware([HandlePrecognitiveRequests::class])->name('login.store');
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
         ->name('password.request');
+
+    Route::get('otp', [OtpController::class, 'request'])
+        ->name('otp.request');
+
+    Route::post('otp/create', [OtpController::class, 'create'])
+        ->middleware([HandlePrecognitiveRequests::class])
+        ->name('otp.create');
+
+    Route::post('otp/store', [OtpController::class, 'store'])
+        ->middleware([HandlePrecognitiveRequests::class])
+        ->name('otp.store');
+
 
     Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
         ->middleware([HandlePrecognitiveRequests::class])
