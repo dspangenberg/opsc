@@ -255,8 +255,6 @@ class EmailController extends Controller
             $mail->delete();
         });
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Die E-Mails wurden in den Papierkorb verschoben.']);
-
         return redirect()->back();
     }
 
@@ -275,8 +273,6 @@ class EmailController extends Controller
             $mail->archived_at = now();
             $mail->save();
         });
-
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Die E-Mails wurden archiviert.']);
 
         return redirect()->back();
     }

@@ -26,6 +26,7 @@ use Plank\Mediable\Media;
 use Plank\Mediable\Mediable;
 use Plank\Mediable\MediableCollection;
 use ProtoneMedia\LaravelVerifyNewEmail\MustVerifyNewEmail;
+use Spatie\OneTimePasswords\Models\Concerns\HasOneTimePasswords;
 
 /**
  * @property int $id
@@ -80,7 +81,7 @@ use ProtoneMedia\LaravelVerifyNewEmail\MustVerifyNewEmail;
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Impersonate, Mediable, MustVerifyNewEmail;
+    use HasFactory, Impersonate, Mediable, MustVerifyNewEmail, HasOneTimePasswords;
 
     use Notifiable;
 
