@@ -10,6 +10,7 @@ use App\Settings\GeneralSettings;
 use Config;
 use Exception;
 use Illuminate\Contracts\Process\ProcessResult;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use Pontedilana\PhpWeasyPrint\Pdf;
@@ -74,9 +75,10 @@ class WeasyPdfService
     {
 
         $outputFile = self::getOutputFile();
+        dump($letterheadFile);
 
         $command = sprintf(
-            '%s watermark add -mode pdf -- %s "scale:1 abs, rot:0" %s %s 2>&1',
+            '%s watermark add --mode pdf -- %s "scale:1 abs, rot:0" %s %s 2>&1',
             self::getPdfCpuCommand(),
             escapeshellarg($letterheadFile),
             escapeshellarg($inputFile),
@@ -86,7 +88,8 @@ class WeasyPdfService
         $result = self::runPdfCpu($command);
 
         if ($result->failed()) {
-            throw new Exception('Adding letterhead failed: '.$result->output());
+            Log::error('PDF/A conversion failed: '.$result->output());
+            return $outputFile;
         }
 
         return $outputFile;
@@ -103,7 +106,7 @@ class WeasyPdfService
         // Userfont => pdfcpu fonts install font.ttf
 
         $command = sprintf(
-            '%s stamp add -mode text -- %s "fo:%s,points:96,scale:1 abs,op:.3" %s %s 2>&1',
+            '%s stamp add --mode text -- %s "fo:%s,points:96,scale:1 abs,op:.3" %s %s 2>&1',
             self::getPdfCpuCommand(),
             escapeshellarg($stamp),
             $watermarkFont,
