@@ -20,6 +20,7 @@ overrides:
   tinypool: 2.2.0
   undici: 7.30.2
   vite: 8.1.6
+  ws: 8.23.0
   vue: 3.5.44
 
 importers:
@@ -2104,8 +2105,8 @@ packages:
     resolution: {integrity: sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg==}
     engines: {node: '>=18'}
 
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
+  ws@8.23.0:
+    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -3136,7 +3137,7 @@ snapshots:
       nostics: 0.2.0(rolldown@1.1.5)(vite@8.1.6(jiti@2.7.0)(yaml@2.9.0))
       pathe: 2.0.3
       valibot: 1.4.2(typescript@6.0.3)
-      ws: 8.21.0
+      ws: 8.23.0
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rspack/core'
@@ -4242,7 +4243,7 @@ snapshots:
 
   whatwg-mimetype@4.0.0: {}
 
-  ws@8.21.0: {}
+  ws@8.23.0: {}
 
   yaml@2.9.0: {}
 
