@@ -75,8 +75,6 @@ class WeasyPdfService
     {
 
         $outputFile = self::getOutputFile();
-        dump($letterheadFile);
-
         $command = sprintf(
             '%s watermark add --mode pdf -- %s "scale:1 abs, rot:0" %s %s 2>&1',
             self::getPdfCpuCommand(),
