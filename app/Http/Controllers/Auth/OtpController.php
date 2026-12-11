@@ -6,12 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
-use Spatie\OneTimePasswords\Enums\ConsumeOneTimePasswordResult;
-
 
 class OtpController extends Controller
 {
@@ -66,7 +63,6 @@ class OtpController extends Controller
         }
 
         return redirect('otp.request');
-
 
     }
 }
